@@ -1,18 +1,20 @@
 import { deleteEntry } from '../fetch-helpers';
 
-const EntryCard = () => {
+const EntryCard = ({ id, title, date, mood, content, loadEntries }) => {
   const handleDelete = async () => {
-
+    const { data } = await deleteEntry(id);
+    await loadEntries();
+    return data;
   };
 
   return (
     <li className="entry-card">
       <div className="entry-card-header">
-        <span className="entry-card-title">Entry Title</span>
-        <span className="entry-card-mood">😊</span>
+        <span className="entry-card-title">{ title }</span>
+        <span className="entry-card-mood">{ mood }</span>
       </div>
-      <p className="entry-card-meta">2025-01-01</p>
-      <p className="entry-card-content">Entry content goes here.</p>
+      <p className="entry-card-meta">{ date }</p>
+      <p className="entry-card-content">{ content }</p>
       <div className="entry-card-controls">
         <button onClick={handleDelete}>Delete</button>
       </div>

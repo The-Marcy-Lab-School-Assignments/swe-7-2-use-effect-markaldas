@@ -13,14 +13,18 @@ const App = () => {
   const [entries, setEntries] = useState(defaultEntries);
 
   const loadEntries = async () => {
-
+    const { data } = await fetchEntries();
+    setEntries([...data]);
   };
+  useEffect(() => {
+    loadEntries();
+  }, []);
 
   return (
     <main>
       <h1>My Journal</h1>
-      <EntryForm />
-      <EntryList />
+      <EntryForm loadEntries={ loadEntries }/>
+      <EntryList entries = { entries } loadEntries={ loadEntries } />
     </main>
   );
 };
